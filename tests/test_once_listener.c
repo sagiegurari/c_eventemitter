@@ -47,7 +47,7 @@ void _test_cb3(void *event_data, void *context)
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   struct EventEmitter *event_emitter = eventemitter_new();
 
@@ -86,7 +86,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

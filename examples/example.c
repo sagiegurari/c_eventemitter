@@ -27,7 +27,7 @@ static void on_unhandled(int event_id, void *event_data, void *context)
 }
 
 
-int main()
+int main(void)
 {
   // first create a new event emitter which will host the listeners and emit the events
   struct EventEmitter *event_emitter = eventemitter_new();
