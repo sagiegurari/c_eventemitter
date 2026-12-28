@@ -13,7 +13,7 @@ void _test_unhandled(int event_id, void *event_data, void *context)
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   unsigned int id = eventemitter_add_listener(NULL, 1, _test_cb, NULL);
 
@@ -37,7 +37,7 @@ void test_impl()
 }
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }

@@ -38,10 +38,21 @@ static unsigned int _eventemitter_add_unhandled_listener(struct EventEmitter *, 
 struct EventEmitter *eventemitter_new(void)
 {
   struct EventEmitter *event_emitter = malloc(sizeof(struct EventEmitter));
+  if (event_emitter == NULL)
+  {
+    return(NULL);
+  }
 
   event_emitter->next_callback_id    = 1;
   event_emitter->event_listeners     = vector_new();
   event_emitter->unhandled_listeners = vector_new();
+  if (event_emitter->event_listeners == NULL || event_emitter->unhandled_listeners == NULL)
+  {
+    vector_release(event_emitter->event_listeners);
+    vector_release(event_emitter->unhandled_listeners);
+    free(event_emitter);
+    return(NULL);
+  }
 
   return(event_emitter);
 }
@@ -218,6 +229,7 @@ bool eventemitter_remove_all_event_listeners(struct EventEmitter *event_emitter,
       vector_remove(event_emitter->event_listeners, index);
       vector_release(listeners->listeners);
       free(listeners);
+      break;
     }
   }
 
@@ -382,10 +394,19 @@ static unsigned int _eventemitter_add_listener(struct EventEmitter *event_emitte
   struct EventEmitterEventListeners *listeners = _eventemitter_get_listeners_for_event_id(event_emitter, event_id);
   if (listeners == NULL)
   {
-    listeners            = malloc(sizeof(struct EventEmitterEventListeners));
+    listeners = malloc(sizeof(struct EventEmitterEventListeners));
+    if (listeners == NULL)
+    {
+      return(0);
+    }
     listeners->event_id  = event_id;
     listeners->listeners = vector_new();
-    vector_push(event_emitter->event_listeners, listeners);
+    if (listeners->listeners == NULL || !vector_push(event_emitter->event_listeners, listeners))
+    {
+      vector_release(listeners->listeners);
+      free(listeners);
+      return(0);
+    }
   }
 
   // allocate next id for listener
@@ -394,19 +415,21 @@ static unsigned int _eventemitter_add_listener(struct EventEmitter *event_emitte
 
   // create listener wrapper
   struct EventEmitterEventListener *listener = malloc(sizeof(struct EventEmitterEventListener));
+  if (listener == NULL)
+  {
+    return(0);
+  }
   listener->id       = callback_id;
   listener->callback = callback;
   listener->context  = context;
   listener->once     = once;
 
   // keep in event listeners list
-  if (prepend)
+  bool added = prepend ? vector_prepend(listeners->listeners, listener) : vector_push(listeners->listeners, listener);
+  if (!added)
   {
-    vector_prepend(listeners->listeners, listener);
-  }
-  else
-  {
-    vector_push(listeners->listeners, listener);
+    free(listener);
+    return(0);
   }
 
   return(callback_id);
@@ -426,18 +449,20 @@ static unsigned int _eventemitter_add_unhandled_listener(struct EventEmitter *ev
 
   // create listener wrapper
   struct EventEmitterUnhandledListener *listener = malloc(sizeof(struct EventEmitterUnhandledListener));
+  if (listener == NULL)
+  {
+    return(0);
+  }
   listener->id       = callback_id;
   listener->callback = callback;
   listener->context  = context;
 
   // keep in event listeners list
-  if (prepend)
+  bool added = prepend ? vector_prepend(event_emitter->unhandled_listeners, listener) : vector_push(event_emitter->unhandled_listeners, listener);
+  if (!added)
   {
-    vector_prepend(event_emitter->unhandled_listeners, listener);
-  }
-  else
-  {
-    vector_push(event_emitter->unhandled_listeners, listener);
+    free(listener);
+    return(0);
   }
 
   return(callback_id);

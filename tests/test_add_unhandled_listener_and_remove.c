@@ -42,7 +42,7 @@ void _test_unhandled_first_cb(int event_id, void *event_data, void *context)
 }
 
 
-void test_impl()
+void test_impl(void)
 {
   struct EventEmitter *event_emitter = eventemitter_new();
 
@@ -104,7 +104,7 @@ void test_impl()
 } /* test_impl */
 
 
-int main()
+int main(void)
 {
   test_run(test_impl);
 }
