@@ -1,8 +1,6 @@
 # eventemitter
 
-[![CI](https://github.com/sagiegurari/c_eventemitter/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/sagiegurari/c_eventemitter/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/sagiegurari/c_eventemitter)](https://github.com/sagiegurari/c_eventemitter/releases)
-[![license](https://img.shields.io/github/license/sagiegurari/c_eventemitter)](https://github.com/sagiegurari/c_eventemitter/blob/master/LICENSE)
+[![CI](https://github.com/sagiegurari/c_eventemitter/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/sagiegurari/c_eventemitter/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/sagiegurari/c_eventemitter)](https://github.com/sagiegurari/c_eventemitter/releases) [![license](https://img.shields.io/github/license/sagiegurari/c_eventemitter)](https://github.com/sagiegurari/c_eventemitter/blob/master/LICENSE)
 
 > Simple Event Emitter C API
 
